@@ -1,0 +1,52 @@
+<configs>
+	<!--
+		Lives counter, shown as a normal buff icon with a number. No XUi changes, so any HUD mod
+		that shows buffs will show this too.
+
+		A buff's icon_color is fixed, so there are three copies of the counter, one per color.
+		The C# core (Lives.SyncCounterBuff) keeps exactly one of them on the player:
+		  2+ spare lives -> green, 1 -> orange, 0 -> red and blinking.
+		It shows them only while Death Penalty is Permanent Death.
+
+		Rules all three follow (kb/07 §10.3, matching vanilla buffInjuryBleeding / buffCountHits):
+		  - duration 0, or the buff timer replaces the number
+		  - display_value cvar starts with '$', or display_value_format is ignored
+		  - remove_on_death="false", or every death strips it
+	-->
+	<append xpath="/buffs">
+		<!-- 2 or more spare lives -->
+		<buff name="buffBorrowedTimeCounter" name_key="buffBorrowedTimeCounterName" description_key="buffBorrowedTimeCounterDesc"
+			icon="ui_game_symbol_healing_factor" icon_color="120,220,120" remove_on_death="false">
+			<stack_type value="ignore"/>
+			<duration value="0"/>
+			<display_value value="$borrowedtime_lives"/>
+			<display_value_key value="{0}"/>
+			<display_value_format value="RoundedToInt"/>
+		</buff>
+
+		<!-- 1 spare life -->
+		<buff name="buffBorrowedTimeCounterLow" name_key="buffBorrowedTimeCounterName" description_key="buffBorrowedTimeCounterDesc"
+			icon="ui_game_symbol_healing_factor" icon_color="255,165,40" remove_on_death="false">
+			<stack_type value="ignore"/>
+			<duration value="0"/>
+			<display_value value="$borrowedtime_lives"/>
+			<display_value_key value="{0}"/>
+			<display_value_format value="RoundedToInt"/>
+		</buff>
+
+		<!-- 0 spare lives -->
+		<buff name="buffBorrowedTimeCounterLast" name_key="buffBorrowedTimeCounterName" description_key="buffBorrowedTimeCounterDesc"
+			icon="ui_game_symbol_healing_factor" icon_color="230,45,45" remove_on_death="false">
+			<stack_type value="ignore"/>
+			<duration value="0"/>
+			<display_value value="$borrowedtime_lives"/>
+			<display_value_key value="{0}"/>
+			<display_value_format value="RoundedToInt"/>
+
+			<effect_group>
+				<!-- Always blink: you're on your last life (the next death is permanent). -->
+				<passive_effect name="BuffBlink" operation="base_set" value="2" tags="buffBorrowedTimeCounterLast"/>
+			</effect_group>
+		</buff>
+	</append>
+</configs>

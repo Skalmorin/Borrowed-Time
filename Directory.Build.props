@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Shared build settings for both projects.
+
+    GameDir: where 7 Days to Die is installed. Change it here (or pass /p:GameDir=...) if your
+    Steam library is somewhere else. Everything else is derived from it.
+
+    We compile against the game's OWN mscorlib/System dlls instead of a .NET Framework targeting
+    pack, so the build needs no NuGet downloads and always matches what the game actually runs.
+  -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\7DaysToDie_Data\Managed</ManagedDir>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(GameDir)\Mods\0_TFP_Harmony\0Harmony.dll</HarmonyDll>
+    <ModOutDir Condition="'$(ModOutDir)' == ''">$(GameDir)\Mods\BorrowedTime</ModOutDir>
+    <!-- Gears' API. Taken from an installed Gears (Mods\00000-Gears), or from lib\GearsAPI.dll if you
+         put a copy there. It is not in the repo. It gets shipped with the mod so Gears stays optional,
+         and it must match the Gears version players run, so rebuild when Gears updates. -->
+    <GearsApiDll Condition="'$(GearsApiDll)' == '' And Exists('$(MSBuildThisFileDirectory)lib\GearsAPI.dll')">$(MSBuildThisFileDirectory)lib\GearsAPI.dll</GearsApiDll>
+    <GearsApiDll Condition="'$(GearsApiDll)' == ''">$(GameDir)\Mods\00000-Gears\GearsAPI.dll</GearsApiDll>
+
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <NoStdLib>true</NoStdLib>
+    <!-- Point MSBuild's "framework folder" at the game's Managed folder, so no .NET Framework
+         Developer Pack is needed. -->
+    <FrameworkPathOverride>$(ManagedDir)</FrameworkPathOverride>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>portable</DebugType>
+    <!-- Two mod DLLs with the same assembly version in one process confuse nothing, but keep them distinct anyway. -->
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(ManagedDir)\mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(ManagedDir)\System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(ManagedDir)\System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml"><HintPath>$(ManagedDir)\System.Xml.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(ManagedDir)\netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LogLibrary"><HintPath>$(ManagedDir)\LogLibrary.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

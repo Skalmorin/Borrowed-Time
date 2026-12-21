@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Gears (mod settings) support. Only used when the Gears mod is installed; without it, the mod
+  reads settings.xml instead.
+
+  These are WORLD settings: the host picks them when creating or continuing a world, Gears saves
+  them in that save, and every client that joins gets the host's values. They cannot change while
+  the world is running. (Gears docs: "Choose Global or World Settings".)
+
+  Setting names must match the [Setting("Lives.<name>")] bindings in src/BorrowedTime.Root/GearsIntegration.cs.
+-->
+<ModSettings version="2">
+	<World>
+		<Category name="Lives" displayKey="borrowedTimeGearsCategory">
+			<Description key="borrowedTimeGearsCategoryDesc" />
+
+			<Slider name="StartingLives" displayKey="borrowedTimeGearsStartingLives" type="int" defaultValue="2">
+				<Incremental increment="1" minValue="0" maxValue="20" />
+				<Description key="borrowedTimeGearsStartingLivesDesc" />
+			</Slider>
+
+			<Slider name="MaxLives" displayKey="borrowedTimeGearsMaxLives" type="int" defaultValue="5">
+				<Incremental increment="1" minValue="0" maxValue="50" />
+				<Description key="borrowedTimeGearsMaxLivesDesc" />
+			</Slider>
+
+			<Switch name="RefillOnBloodMoon" displayKey="borrowedTimeGearsRefill" type="bool" defaultValue="false">
+				<Description key="borrowedTimeGearsRefillDesc" />
+				<LocalizationPrefix prefix="borrowedTimeGearsPrefixRefill" />
+			</Switch>
+
+			<Slider name="LivesPerBloodMoon" displayKey="borrowedTimeGearsLivesPerBloodMoon" type="int" defaultValue="1">
+				<Incremental increment="1" minValue="0" maxValue="20" />
+				<Description key="borrowedTimeGearsLivesPerBloodMoonDesc" />
+			</Slider>
+
+			<Slider name="SkillPointsAtMaxLives" displayKey="borrowedTimeGearsSkillPoints" type="int" defaultValue="1">
+				<Incremental increment="1" minValue="0" maxValue="10" />
+				<Description key="borrowedTimeGearsSkillPointsDesc" />
+			</Slider>
+
+			<Selector name="FallbackPenalty" displayKey="borrowedTimeGearsFallback" type="BorrowedTimeRoot.GearsPenalty, BorrowedTime" defaultValue="Injured">
+				<Description key="borrowedTimeGearsFallbackDesc" />
+				<LocalizationPrefix prefix="borrowedTimeGearsPrefixPenalty" />
+			</Selector>
+		</Category>
+	</World>
+</ModSettings>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The root DLL: what the game itself loads (Mods/BorrowedTime/BorrowedTime.dll).
+    Deliberately thin. It only (1) boots the core when Hot Reload is not installed and
+    (2) registers the `lives` console command, which must live in a game-loaded DLL.
+    It never references the core's types at compile time; it talks to the core by name.
+
+    Changes here need a game restart. Changes in BorrowedTime.Core do not.
+  -->
+  <PropertyGroup>
+    <AssemblyName>BorrowedTime</AssemblyName>
+    <RootNamespace>BorrowedTimeRoot</RootNamespace>
+    <OutputType>Library</OutputType>
+    <OutputPath>$(ModOutDir)\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Private=true: GearsAPI.dll is copied next to BorrowedTime.dll, so the mod loads with or without Gears. -->
+    <Reference Include="GearsAPI"><HintPath>$(GearsApiDll)</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModConfigFiles Include="..\..\Mod\Config\**\*" />
+  </ItemGroup>
+
+  <!-- Copy ModInfo.xml, Config/ (buffs.xml, Localization.csv) and settings.xml into the mod folder. settings.xml is only copied if
+       it is not there yet, so edits you make in the game's Mods folder are never overwritten. -->
+  <Target Name="CopyModFiles" AfterTargets="Build">
+    <Copy SourceFiles="..\..\Mod\ModInfo.xml;..\..\Mod\ModSettings.xml" DestinationFolder="$(ModOutDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ModConfigFiles)" DestinationFiles="@(ModConfigFiles->'$(ModOutDir)\Config\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="..\..\Mod\settings.xml" DestinationFolder="$(ModOutDir)" Condition="!Exists('$(ModOutDir)\settings.xml')" />
+  </Target>
+</Project>

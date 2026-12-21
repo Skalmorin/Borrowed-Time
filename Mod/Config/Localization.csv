@@ -1,0 +1,22 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,english
+buffBorrowedTimeCounterName,buffs,Buff,,,Spare Lives
+buffBorrowedTimeCounterDesc,buffs,Buff,,,"Permanent Death is on, but you have spare lives. Dying spends one instead of wiping your character. Survive a blood moon without dying (be in the game at dusk, alive at dawn) to earn one back. When this blinks you have none left: the next death is permanent."
+borrowedTimeGearsCategory,UI,Menu,x,,Borrowed Time
+borrowedTimeGearsCategoryDesc,UI,Menu,x,,Spare lives for worlds with Death Penalty set to Permanent Death. Has no effect with any other Death Penalty.
+borrowedTimeGearsStartingLives,UI,Menu,x,,Starting Lives
+borrowedTimeGearsStartingLivesDesc,UI,Menu,x,,Spare lives a new character starts with. A character that dies for real (with no spares left) starts over with this many.
+borrowedTimeGearsMaxLives,UI,Menu,x,,Max Lives
+borrowedTimeGearsMaxLivesDesc,UI,Menu,x,,Most spare lives a character can bank. 0 means no cap.
+borrowedTimeGearsRefill,UI,Menu,x,,Blood Moon Reward
+borrowedTimeGearsRefillDesc,UI,Menu,x,,"What surviving a blood moon gives you (be in the game at dusk, alive at dawn). Add Lives: gain Lives Per Blood Moon. Refill: go straight back up to Max Lives (or Starting Lives if Max Lives is 0)."
+borrowedTimeGearsPrefixRefillFalse,UI,Menu,x,,Add Lives
+borrowedTimeGearsPrefixRefillTrue,UI,Menu,x,,Refill
+borrowedTimeGearsLivesPerBloodMoon,UI,Menu,x,,Lives Per Blood Moon
+borrowedTimeGearsLivesPerBloodMoonDesc,UI,Menu,x,,"Spare lives gained for surviving a blood moon, when Blood Moon Reward is Add Lives. Ignored with Refill."
+borrowedTimeGearsSkillPoints,UI,Menu,x,,Skill Points At Max Lives
+borrowedTimeGearsSkillPointsDesc,UI,Menu,x,,"Skill points you get instead, for each blood-moon life that would go over Max Lives. With Refill, you get this once if you were already full. 0 turns it off."
+borrowedTimeGearsFallback,UI,Menu,x,,Spared Death Penalty
+borrowedTimeGearsFallbackDesc,UI,Menu,x,,"What a death costs while you still have a spare life, instead of the permadeath wipe. These are the vanilla Death Penalty options."
+borrowedTimeGearsPrefixPenaltyNone,UI,Menu,x,,None
+borrowedTimeGearsPrefixPenaltyXPOnly,UI,Menu,x,,XP Penalty
+borrowedTimeGearsPrefixPenaltyInjured,UI,Menu,x,,Injured

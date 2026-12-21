@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Borrowed Time (Permadeath with Lives) - settings.
+  If the Gears mod is installed, its in-game world settings override this file.
+  Only matters when the world's Death Penalty sandbox option is "Permanent Death".
+  After editing, type `lives reload` in the console (F1), or `modreload BorrowedTime`.
+-->
+<BorrowedTime>
+    <!-- Spare lives a character starts with (and gets again after a real permadeath wipe). -->
+    <StartingLives value="2" />
+
+    <!-- Most spare lives you can bank. 0 = no cap. -->
+    <MaxLives value="5" />
+
+    <!-- Blood moon reward. false = add LivesPerBloodMoon. true = refill to MaxLives
+         (or to StartingLives if MaxLives is 0). Surviving = in the game at dusk, alive at dawn. -->
+    <RefillOnBloodMoon value="false" />
+
+    <!-- Lives earned for surviving a blood moon, when RefillOnBloodMoon is false. -->
+    <LivesPerBloodMoon value="1" />
+
+    <!-- Skill points instead, for each blood-moon life that doesn't fit under MaxLives.
+         So surviving a horde while maxed out still pays. 0 = no reward at the cap. -->
+    <SkillPointsAtMaxLives value="1" />
+
+    <!--
+      What a spared death costs instead of the wipe. One of the other vanilla penalties:
+        None     - nothing
+        XPOnly   - the classic XP deficit
+        Injured  - XP deficit, and you respawn hurt with most debuffs kept
+    -->
+    <FallbackPenalty value="Injured" />
+</BorrowedTime>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name         value="BorrowedTime" />
+    <DisplayName  value="Borrowed Time - Permadeath with Lives" />
+    <Version      value="0.5.0" />
+    <Description  value="With Death Penalty set to Permanent Death, you get a number of spare lives first. Each death spends one (you take a lighter penalty instead of the wipe), and each blood moon you survive without dying earns one back. Contains a DLL: EAC must be off." />
+    <Author       value="Marshall" />
+    <Website      value="https://github.com/Skalmorin/Borrowed-Time" />
+    <SkipWithAntiCheat value="true" />
+</xml>

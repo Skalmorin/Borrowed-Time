@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The reloadable core: ALL gameplay logic and Harmony patches live here.
+    Builds to Mods/BorrowedTime/Reloadable/BorrowedTimeCore.dll.
+
+    The game's own loader never sees this file (it only scans the mod folder itself, not
+    subfolders). In development Hot Reload loads it as bytes, so you can rebuild while the game
+    runs and then type `modreload BorrowedTime`. Without Hot Reload, the root DLL loads it the same way.
+  -->
+  <PropertyGroup>
+    <AssemblyName>BorrowedTimeCore</AssemblyName>
+    <RootNamespace>BorrowedTime</RootNamespace>
+    <OutputType>Library</OutputType>
+    <OutputPath>$(ModOutDir)\Reloadable\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
