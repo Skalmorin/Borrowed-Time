@@ -1,0 +1,12 @@
+# Build output and editor state
+bin/
+obj/
+.vs/
+*.user
+
+# Release zips made by package.ps1
+dist/
+
+# Third-party DLL: GearsAPI.dll is taken from your Gears install at build time
+# (see Directory.Build.props). Don't commit it; Gears' repo shows no license.
+lib/
